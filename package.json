@@ -1,0 +1,6 @@
+{
+  "name": "twin-leo-steady-equities",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" }
+}
