@@ -16,6 +16,12 @@ strategy stays deliberately small:
 - Entries sliced in two per symbol; every race order tagged
   `mf1.<commit8>.<n>`.
 - Rails: flatten at -1% from the $100k start, bank gains at +1.5%.
+- Quote fetches retry once, so one flaky response does not drop a symbol.
+
+## Schedule
+
+One cycle per US trading day is enough: the rebalance band makes repeat
+cycles idempotent, and the rails flatten the book outside the band.
 
 ## Run it
 
