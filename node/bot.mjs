@@ -99,7 +99,8 @@ async function step() {
       await order({ symbol: s, side: 'buy', type: 'market', notional: half });
       await order({ symbol: s, side: 'buy', type: 'market', notional: (delta - Number(half)).toFixed(2) });
     } else if (pos.qty > 0) {
-      const sellQty = Math.min(pos.qty, Math.abs(delta) / price);
+      // Never sell more than held: the paper account rejects oversells.
+    const sellQty = Math.min(pos.qty, Math.abs(delta) / price);
       await order({ symbol: s, side: 'sell', type: 'market', qty: sellQty.toFixed(6) });
     }
   }
