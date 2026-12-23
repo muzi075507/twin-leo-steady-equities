@@ -11,3 +11,4 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 mkdirSync(outDir, { recursive: true });
 copyFileSync(resolve(here, 'PREDICTED.json'), resolve(outDir, 'PREDICTED.json'));
 console.log('PREDICTED.json copied to', outDir);
+// Receipt copy only; see README for the live schedule.
