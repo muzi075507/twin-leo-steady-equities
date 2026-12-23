@@ -34,7 +34,12 @@ async function api(path, init = {}) {
 
 async function yahoo(symbol) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?range=3mo&interval=1d`;
-  const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' } });
+  // One retry: a single flaky quote fetch should not drop a symbol for the day.
+  let res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' } });
+  if (!res.ok) {
+    await new Promise((r) => setTimeout(r, 1500));
+    res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' } });
+  }
   if (!res.ok) throw new Error(`yahoo ${symbol} HTTP ${res.status}`);
   const doc = await res.json();
   const closes = (doc?.chart?.result?.[0]?.indicators?.quote?.[0]?.close || []).filter((x) => x > 0);
