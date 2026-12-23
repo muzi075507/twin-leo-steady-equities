@@ -111,3 +111,5 @@ if (process.env.ONCE !== '1') {
   const poll = Math.max(60, Number(process.env.POLL_INTERVAL_SEC || '900'));
   setInterval(() => step().catch((e) => console.error('cycle', e.message)), poll * 1000);
 }
+// Race note: keep gross exposure small; MPPM(gamma=10) punishes variance.
+// Daily cycle is idempotent within the rebalance band.
